@@ -4,6 +4,15 @@
 
 <h1 align="center">clawdpanel</h1>
 
+<p align="center">
+  <a href="https://github.com/Jigoku/clawdpanel/releases/latest"><img src="https://img.shields.io/github/v/release/Jigoku/clawdpanel" alt="Latest release"></a>
+  <a href="https://www.gnome.org"><img src="https://img.shields.io/badge/GNOME_Shell-50-4A86CF?logo=gnome&logoColor=white" alt="GNOME Shell 50"></a>
+  <a href="https://code.claude.com"><img src="https://img.shields.io/badge/Claude_Code-hooks-D97757?logo=claude&logoColor=white" alt="Claude Code hooks"></a>
+  <a href="https://gjs.guide"><img src="https://img.shields.io/badge/GJS-JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="GJS"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
+  <a href="src/assets/LICENSE"><img src="https://img.shields.io/badge/art-CC_BY--SA_4.0-EF9421?logo=creativecommons&logoColor=white" alt="Art: CC BY-SA 4.0"></a>
+</p>
+
 A GNOME Shell extension that puts a small pixel-art crab in the top panel and
 shows what your [Claude Code](https://code.claude.com) sessions are doing:
 
@@ -131,5 +140,10 @@ dbus-run-session gnome-shell --devkit --wayland
 
 ## Licence
 
-GPL-2.0-or-later, see [LICENSE](LICENSE). `tools/genclaude.py` and
-`tools/readme-art.py` are under the Zlib licence.
+The code is GPL-2.0-or-later, see [LICENSE](LICENSE). `tools/genclaude.py`
+and `tools/readme-art.py` are under the Zlib licence.
+
+The mascot art they generate, `src/assets/mascot/*.png` and `docs/*.gif`, is
+© 2026 Ricky Thomson under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see
+[src/assets/LICENSE](src/assets/LICENSE).

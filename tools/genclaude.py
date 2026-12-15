@@ -27,8 +27,11 @@ The crab is drawn on a grid of 12x8 cells, the icons on half-cells, all
 crisp (no smoothing), with a 1 px dark outline so it reads on any
 background. Run it from the repository root after changing a pose:
 
-    python3 tools/genclaude.py Needs Pillow; the generated PNGs
-are committed, so the extension itself never needs Python.
+    python3 tools/genclaude.py
+
+Needs Pillow; the generated PNGs are committed, so the extension itself
+never needs Python. This script is under the Zlib licence; the art it
+draws is under CC BY-SA 4.0 (see src/assets/LICENSE).
 """
 import os
 import sys

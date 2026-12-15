@@ -8,7 +8,8 @@
 
 GitHub ignores CSS in a README, so a small PNG drawn bigger would be
 smoothed; these are scaled up here, pixel for pixel, instead. The frame
-times match FRAME_MS in src/animator.js. Needs Pillow.
+times match FRAME_MS in src/animator.js. Needs Pillow. The GIFs, like the
+frames they are made from, are under CC BY-SA 4.0 (see src/assets/LICENSE).
 """
 import os
 
