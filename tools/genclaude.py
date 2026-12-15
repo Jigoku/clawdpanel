@@ -15,6 +15,7 @@ it, a small status icon drawn at twice the crab's resolution:
     working      arms pounding, eyes down       laptop, code scrolling
     waiting      waving                         question mark, bobbing
     attention    wide eyes, legs shaking        exclamation mark
+    denied       shaking its head, no           red no-entry sign
     celebrating  crouch and hop                 fireworks bursting
 
 Every frame is written twice, so the panel never scales the art by a
@@ -146,6 +147,27 @@ POSES = {
         "..X.X..X.X..",
         ".X..X..X..X.",
     ],
+    # denied: the body shakes no, left then right, over planted legs
+    "deny-left": [
+        ".LLLLLLLL...",
+        ".XEXXXXEX...",
+        "XXEXXXXEXXX.",
+        "XXXXXXXXXXX.",
+        ".XXXXXXXX...",
+        ".SSSSSSSS...",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    "deny-right": [
+        "...LLLLLLLL.",
+        "...XEXXXXEX.",
+        ".XXXEXXXXEXX",
+        ".XXXXXXXXXXX",
+        "...XXXXXXXX.",
+        "...SSSSSSSS.",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
     # celebrating: crouch, then hop
     "squash": [
         "............",
@@ -184,6 +206,8 @@ ICON_COLOURS = {
     "P": (240, 110, 180),  # firework pink
     "C": (110, 210, 240),  # firework cyan
     "w": (255, 255, 240),  # firework white core
+    "R": (220, 45, 45),    # no-entry sign red
+    "W": (250, 245, 240),  # no-entry sign white
 }
 ICONS = {
     "timer-full": [
@@ -250,6 +274,18 @@ ICONS = {
         "AA",
         "AA",
     ],
+    # a no-entry sign: red ring, white face, struck through
+    "no-entry": [
+        "..RRRRR..",
+        ".RRWWWRR.",
+        "RRRRWWWRR",
+        "RWWRRWWWR",
+        "RWWWRRWWR",
+        "RWWWWRRWR",
+        "RRWWWWRRR",
+        ".RRWWWRR.",
+        "..RRRRR..",
+    ],
     "burst-small": [
         "...Y...",
         "..YwY..",
@@ -273,6 +309,7 @@ STATES = {
     "working": [("work-left", [("laptop-a", 8)]), ("work-right", [("laptop-b", 8)])],
     "waiting": [("wave", [("question", 1)]), ("idle", [("question", 3)])],
     "attention": [("alarm", [("exclaim", 2)]), ("alarm-shiver", [("exclaim", 3)])],
+    "denied": [("deny-left", [("no-entry", 3)]), ("deny-right", [("no-entry", 3)])],
     "celebrating": [("squash", [("burst-small", 9)]), ("jump", [("burst-big", 1)])],
 }
 

@@ -16,6 +16,7 @@ export const FRAME_MS = {
     working: [260, 260],      // typing away
     waiting: [550, 550],      // waves
     attention: [220, 220],    // shivers
+    denied: [300, 300],       // shakes its head
     celebrating: [280, 380],  // hops
 };
 

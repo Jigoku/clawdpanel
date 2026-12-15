@@ -22,6 +22,7 @@ const STATE_TEXT = {
     working: 'Working',
     waiting: 'Waiting for you',
     attention: 'Needs attention',
+    denied: 'Permission denied',
     celebrating: 'Finished',
 };
 
@@ -46,6 +47,8 @@ function describe(state, rec) {
         return `${text} (${rec.detail})`;
     if (state === 'waiting' && !(rec.detail in DETAIL_TEXT))
         return `${text} — permission for ${rec.detail}`; // a tool name
+    if (state === 'denied')
+        return `${text} — ${rec.detail}`; // a tool name
     return `${text} — ${DETAIL_TEXT[rec.detail] ?? rec.detail}`;
 }
 

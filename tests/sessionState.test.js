@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import {test, eq} from './harness.js';
 import {
-    CELEBRATE_MS, displayState, nextTimedChange, overallState, parseRecord, updateForHook,
+    CELEBRATE_MS, DENIED_MS, displayState, nextTimedChange, overallState, parseRecord, updateForHook,
 } from '../src/sessionState.js';
 
 const hook = (event, extra = {}) => updateForHook({hook_event_name: event, session_id: 's', ...extra});
@@ -13,6 +13,7 @@ test('hook events map to session states', () => {
     eq(hook('PostToolUse'), {state: 'thinking'});
     eq(hook('PostToolUseFailure'), {state: 'thinking'});
     eq(hook('PermissionRequest', {tool_name: 'Edit'}), {state: 'waiting', detail: 'Edit'});
+    eq(hook('PermissionDenied', {tool_name: 'Bash', tool_input: {command: 'rm'}}), {state: 'denied', detail: 'Bash'});
     eq(hook('Stop'), {state: 'done'});
     eq(hook('StopFailure', {error: 'rate_limit'}), {state: 'attention', detail: 'rate_limit'});
     eq(hook('Interrupt'), {state: 'idle'});
@@ -51,6 +52,15 @@ const STALE = 60000;
 test('done celebrates briefly, then idles', () => {
     eq(displayState(rec('done', 1000), 1000 + CELEBRATE_MS - 1, STALE), 'celebrating');
     eq(displayState(rec('done', 1000), 1000 + CELEBRATE_MS, STALE), 'idle');
+});
+
+test('denied shakes its head briefly, then thinks, then goes stale', () => {
+    eq(displayState(rec('denied', 1000), 1000 + DENIED_MS - 1, STALE), 'denied');
+    eq(displayState(rec('denied', 1000), 1000 + DENIED_MS, STALE), 'thinking');
+    eq(displayState(rec('denied', 1000), 1000 + STALE + 1, STALE), 'idle');
+    eq(nextTimedChange([rec('denied', 0)], 100, STALE), DENIED_MS - 100);
+    eq(nextTimedChange([rec('denied', 0)], DENIED_MS, STALE), STALE + 1 - DENIED_MS);
+    eq(overallState([rec('working', 0, 'a'), rec('denied', 0, 'b')], 1, STALE), 'denied');
 });
 
 test('thinking and working go stale; waiting does not', () => {

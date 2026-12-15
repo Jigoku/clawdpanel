@@ -23,6 +23,7 @@ shows what your [Claude Code](https://code.claude.com) sessions are doing:
 | <img src="docs/working.gif" width="72" height="36" alt=""> | working | a tool is running | types at a laptop |
 | <img src="docs/waiting.gif" width="72" height="36" alt=""> | waiting | Claude Code needs your permission or input | waves, question mark |
 | <img src="docs/attention.gif" width="72" height="36" alt=""> | attention | an API error or sign-in problem | shakes, exclamation mark |
+| <img src="docs/denied.gif" width="72" height="36" alt=""> | denied | a tool call was refused | shakes its head, no-entry sign |
 | <img src="docs/celebrating.gif" width="72" height="36" alt=""> | celebrating | a turn has just finished | hops, fireworks |
 
 With several sessions, the crab shows the most urgent one (waiting first), a

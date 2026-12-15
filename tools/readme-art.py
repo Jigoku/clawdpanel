@@ -25,6 +25,7 @@ FRAME_MS = {
     "working": [260, 260],
     "waiting": [550, 550],
     "attention": [220, 220],
+    "denied": [300, 300],
     "celebrating": [280, 380],
 }
 

@@ -12,13 +12,16 @@ export const SESSIONS_SUBDIR = ['clawdpanel', 'sessions'];
 
 // What a session can be doing, as stored in its record. `done` means its
 // last turn finished; the mascot celebrates it briefly, then idles.
-export const SESSION_STATES = ['idle', 'thinking', 'working', 'waiting', 'attention', 'done'];
+// `denied` means a tool call was just refused; the mascot shakes its head
+// briefly, then thinks, since Claude carries on without the tool.
+export const SESSION_STATES = ['idle', 'thinking', 'working', 'waiting', 'attention', 'denied', 'done'];
 
 // What the mascot can show, most important first: the panel shows the
 // highest of all sessions' display states.
-export const DISPLAY_PRIORITY = ['waiting', 'attention', 'working', 'thinking', 'celebrating', 'idle'];
+export const DISPLAY_PRIORITY = ['waiting', 'attention', 'denied', 'working', 'thinking', 'celebrating', 'idle'];
 
 export const CELEBRATE_MS = 2400;
+export const DENIED_MS = 2400;
 
 // Claude Code session ids are UUIDs; accept nothing that could leave the
 // sessions directory as a file name.
@@ -54,8 +57,9 @@ export function updateForHook(payload) {
     case 'UserPromptSubmit':
     case 'PostToolUse':
     case 'PostToolUseFailure':
-    case 'PermissionDenied':
         return {state: 'thinking'};
+    case 'PermissionDenied':
+        return {state: 'denied', detail: str(payload.tool_name)};
     case 'PreToolUse':
         return {state: 'working', detail: str(payload.tool_name)};
     case 'PermissionRequest':
@@ -124,6 +128,10 @@ export function displayState(rec, now, staleMs) {
     const age = now - rec.ts;
     if (rec.state === 'done')
         return age < CELEBRATE_MS ? 'celebrating' : 'idle';
+    if (rec.state === 'denied' && age < DENIED_MS)
+        return 'denied';
+    if (rec.state === 'denied')
+        return age > staleMs ? 'idle' : 'thinking';
     if ((rec.state === 'thinking' || rec.state === 'working') && age > staleMs)
         return 'idle';
     return rec.state;
@@ -163,6 +171,8 @@ export function nextTimedChange(records, now, staleMs) {
             consider(rec.ts + CELEBRATE_MS);
         else if (rec.state === 'thinking' || rec.state === 'working')
             consider(rec.ts + staleMs + 1);
+        else if (rec.state === 'denied')
+            [rec.ts + DENIED_MS, rec.ts + staleMs + 1].forEach(consider);
     }
     return next;
 }
