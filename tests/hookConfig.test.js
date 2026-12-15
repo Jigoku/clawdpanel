@@ -18,7 +18,7 @@ test('hookSettings has an entry per event, with no matcher', () => {
 
 test('every configured event is one the hook understands', () => {
     for (const event of HOOK_EVENTS)
-        ok(updateForHook({hook_event_name: event, notification_type: 'permission_prompt'}), event);
+        ok(updateForHook({hook_event_name: event, notification_type: 'permission_prompt', agent_id: 'agent-1'}), event);
 });
 
 test('docs/claude-hooks.json matches hookSettings', () => {

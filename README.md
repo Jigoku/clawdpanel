@@ -18,20 +18,23 @@ shows what your [Claude Code](https://code.claude.com) sessions are doing:
 
 | | State | When | The crab |
 |---|---|---|---|
-| <img src="docs/sleeping.gif" width="72" height="36" alt=""> | sleeping | no session open | lies low, breathing, zZz |
-| <img src="docs/idle.gif" width="72" height="36" alt=""> | idle | no session busy | stands, now and then takes a step |
+| <img src="docs/idle.gif" width="72" height="36" alt=""> | idle | no session open, or none busy | stands, now and then takes a step |
 | <img src="docs/thinking.gif" width="72" height="36" alt=""> | thinking | after your prompt, between tools | glances about, egg timer running |
 | <img src="docs/working.gif" width="72" height="36" alt=""> | working | a tool is running | types at a laptop |
+| <img src="docs/delegating.gif" width="72" height="36" alt=""> | delegating | subagents are running | glances at a tiny helper crab |
+| <img src="docs/compacting.gif" width="72" height="36" alt=""> | compacting | the conversation is being compacted | squashed flat, a page squashed too |
 | <img src="docs/waiting.gif" width="72" height="36" alt=""> | waiting | Claude Code needs your permission or input | waves, question mark |
 | <img src="docs/attention.gif" width="72" height="36" alt=""> | attention | an API error or sign-in problem | shakes, exclamation mark |
 | <img src="docs/denied.gif" width="72" height="36" alt=""> | denied | a tool call was refused | shakes its head, no-entry sign |
+| <img src="docs/quota.gif" width="72" height="36" alt=""> | quota | a usage limit was hit; Claude Code will resume | taps a foot, clock ticking |
 | <img src="docs/celebrating.gif" width="72" height="36" alt=""> | celebrating | a turn has just finished | hops, fireworks |
+| <img src="docs/sleeping.gif" width="72" height="36" alt=""> | sleeping | Claude Code has waited at the prompt for a minute | lies low, breathing, zZz |
 
 With several sessions, the crab shows the most urgent one (waiting first), a
 badge counts them, and clicking the crab lists each session with its folder
 and state.
 
-Without Claude Code, or before you set up the hooks, the crab simply sleeps.
+Without Claude Code, or before you set up the hooks, it is simply an idle crab.
 
 Requires GNOME Shell 50.
 

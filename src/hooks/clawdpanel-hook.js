@@ -21,7 +21,7 @@ import Gio from 'gi://Gio';
 import GioUnix from 'gi://GioUnix';
 
 import {
-    RECORD_VERSION, SESSION_ID_RE, SESSIONS_SUBDIR, parseRecord, updateForHook,
+    RECORD_VERSION, SESSION_ID_RE, SESSIONS_SUBDIR, applyUpdate, parseRecord, updateForHook,
 } from '../sessionState.js';
 
 function readFile(path) {
@@ -112,15 +112,18 @@ function main() {
 
     const previous = parseRecord(readFile(path) ?? '');
     const proc = previous?.pid ? {pid: previous.pid, start: previous.pidStart} : claudeProcess();
+    const {state, ts, detail, agents} = applyUpdate(previous, update, Date.now());
     const record = {
         v: RECORD_VERSION,
         id,
-        state: update.state,
-        ts: Date.now(),
+        state,
+        ts,
         cwd: typeof payload.cwd === 'string' ? payload.cwd : (previous?.cwd ?? ''),
     };
-    if (update.detail)
-        record.detail = update.detail;
+    if (detail)
+        record.detail = detail;
+    if (agents.length)
+        record.agents = agents;
     if (proc) {
         record.pid = proc.pid;
         record.pidStart = proc.start;

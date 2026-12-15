@@ -17,6 +17,9 @@ it, a small status icon drawn at twice the crab's resolution:
     attention    wide eyes, legs shaking        exclamation mark
     denied       shaking its head, no           red no-entry sign
     sleeping     lying low, eyes shut, breathing zZz drifting up
+    compacting   squashed flat and back again   a page of text, squashed
+    delegating   glancing at its helper         a tiny crab, hopping
+    quota        tapping a foot                 clock, hand ticking
     celebrating  crouch and hop                 fireworks bursting
 
 Every frame is written twice, so the panel never scales the art by a
@@ -190,6 +193,17 @@ POSES = {
         "..SSSSSSSS..",
         "..X.X..X.X..",
     ],
+    # compacting: squashed flat (alternates with idle)
+    "flat": [
+        "............",
+        "............",
+        "............",
+        "..LLLLLLLL..",
+        "XXXEXXXXEXXX",
+        "XXXXXXXXXXXX",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+    ],
     # celebrating: crouch, then hop
     "squash": [
         "............",
@@ -231,6 +245,11 @@ ICON_COLOURS = {
     "R": (220, 45, 45),    # no-entry sign red
     "W": (250, 245, 240),  # no-entry sign white
     "z": (190, 210, 250),  # sleepy z
+    "p": (245, 240, 225),  # paper
+    "g": (150, 150, 165),  # lines of text
+    "a": (110, 210, 240),  # pressing arrow
+    "D": (60, 60, 70),     # clock hands
+    **COLOURS,             # the tiny crab
 }
 ICONS = {
     "timer-full": [
@@ -334,6 +353,72 @@ ICONS = {
         ".zz......",
         "zzzz.....",
     ],
+    # a page of text, then the same page squashed flat under an arrow
+    "page-tall": [
+        "ppppppp",
+        "pggggpp",
+        "ppppppp",
+        "pgggggp",
+        "ppppppp",
+        "pggggpp",
+        "ppppppp",
+        "pgggggp",
+        "ppppppp",
+        "pgggppp",
+        "ppppppp",
+    ],
+    "page-flat": [
+        "...aaa...",
+        "...aaa...",
+        ".aaaaaaa.",
+        "..aaaaa..",
+        "...aaa...",
+        "....a....",
+        ".........",
+        "ppppppppp",
+        "pgggggggp",
+        "ppppppppp",
+        "pgggggggp",
+        "ppppppppp",
+    ],
+    # a tiny helper crab: arms out, then arms up mid hop
+    "helper-a": [
+        "..LLLL..",
+        "XXEXXEXX",
+        "..XXXX..",
+        "..SSSS..",
+        "..X..X..",
+    ],
+    "helper-b": [
+        "L.LLLL.L",
+        "XXEXXEXX",
+        "..XXXX..",
+        "..SSSS..",
+        ".X....X.",
+    ],
+    # a clock, its hand ticking round
+    "clock-a": [
+        "..FFFFF..",
+        ".FWWWWWF.",
+        "FWWWDWWWF",
+        "FWWWDWWWF",
+        "FWWWDDDWF",
+        "FWWWWWWWF",
+        "FWWWWWWWF",
+        ".FWWWWWF.",
+        "..FFFFF..",
+    ],
+    "clock-b": [
+        "..FFFFF..",
+        ".FWWWWWF.",
+        "FWWWWWWWF",
+        "FWWWWWWWF",
+        "FWWWDDDWF",
+        "FWWWDWWWF",
+        "FWWWDWWWF",
+        ".FWWWWWF.",
+        "..FFFFF..",
+    ],
     "burst-small": [
         "...Y...",
         "..YwY..",
@@ -359,6 +444,9 @@ STATES = {
     "attention": [("alarm", [("exclaim", 2)]), ("alarm-shiver", [("exclaim", 3)])],
     "denied": [("deny-left", [("no-entry", 3)]), ("deny-right", [("no-entry", 3)])],
     "sleeping": [("sleep-out", [("snore-a", 5)]), ("sleep-in", [("snore-b", 3)])],
+    "compacting": [("idle", [("page-tall", 3)]), ("flat", [("page-flat", 3)])],
+    "delegating": [("idle", [("helper-a", 10)]), ("think-right", [("helper-b", 9)])],
+    "quota": [("idle", [("clock-a", 4)]), ("step", [("clock-b", 4)])],
     "celebrating": [("squash", [("burst-small", 9)]), ("jump", [("burst-big", 1)])],
 }
 

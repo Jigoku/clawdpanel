@@ -25,6 +25,9 @@ const STATE_TEXT = {
     denied: 'Permission denied',
     celebrating: 'Finished',
     sleeping: 'Asleep',
+    compacting: 'Compacting the conversation',
+    delegating: 'Running subagents',
+    quota: 'Usage limit reached, will resume',
 };
 
 const DETAIL_TEXT = {
@@ -38,10 +41,14 @@ const DETAIL_TEXT = {
     billing_error: 'billing problem',
     server_error: 'server error',
     max_output_tokens: 'reply too long',
+    quota_auto_resume_stale: 'press Enter to continue',
+    quota_auto_resume_disabled: 'usage limit, not resuming',
 };
 
 function describe(state, rec) {
     const text = STATE_TEXT[state];
+    if (state === 'delegating')
+        return `${text} (${rec.agents.length})`;
     if (!rec.detail || state !== rec.state)
         return text;
     if (state === 'working')

@@ -54,8 +54,22 @@ test('two sessions keep separate records', () => {
 });
 
 test('ignored events leave the record alone', () => {
-    runHook({hook_event_name: 'Notification', session_id: 'two', notification_type: 'idle_prompt'});
+    runHook({hook_event_name: 'Notification', session_id: 'two', notification_type: 'auth_success'});
     eq(record('two').rec.state, 'working');
+});
+
+test('subagents are tracked without changing the state', () => {
+    const before = record('two').rec;
+    runHook({hook_event_name: 'SubagentStart', session_id: 'two', agent_id: 'agent-a', agent_type: 'Explore'});
+    runHook({hook_event_name: 'SubagentStart', session_id: 'two', agent_id: 'agent-b', agent_type: 'Plan'});
+    let rec = record('two').rec;
+    eq([rec.state, rec.ts, rec.agents], ['working', before.ts, ['agent-a', 'agent-b']]);
+    runHook({hook_event_name: 'SubagentStop', session_id: 'two', agent_id: 'agent-a'});
+    eq(record('two').rec.agents, ['agent-b']);
+    runHook({hook_event_name: 'SubagentStop', session_id: 'two', agent_id: 'agent-b'});
+    rec = record('two');
+    eq(rec.rec.agents, []);
+    ok(!rec.text.includes('agents'), 'no empty list written');
 });
 
 test('bad input is harmless', () => {
