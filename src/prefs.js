@@ -18,7 +18,7 @@ import {SESSIONS_SUBDIR} from './sessionState.js';
 const SPEEDS = ['slow', 'normal', 'fast'];
 const TEST_SESSION = 'clawdpanel-test';
 
-export default class ClawdPanelPreferences extends ExtensionPreferences {
+export default class ClawdpanelPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         window.add(this._generalPage(settings));

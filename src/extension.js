@@ -10,7 +10,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {ClawdIndicator} from './indicator.js';
 import {SessionWatcher} from './sessionWatcher.js';
 
-export default class ClawdPanelExtension extends Extension {
+export default class ClawdpanelExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._indicator = new ClawdIndicator(this, this._settings);
