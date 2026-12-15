@@ -16,6 +16,7 @@ it, a small status icon drawn at twice the crab's resolution:
     waiting      waving                         question mark, bobbing
     attention    wide eyes, legs shaking        exclamation mark
     denied       shaking its head, no           red no-entry sign
+    sleeping     lying low, eyes shut, breathing zZz drifting up
     celebrating  crouch and hop                 fireworks bursting
 
 Every frame is written twice, so the panel never scales the art by a
@@ -168,6 +169,27 @@ POSES = {
         "..X.X..X.X..",
         "..X.X..X.X..",
     ],
+    # sleeping: lying low with eyes shut, breathing in and out
+    "sleep-out": [
+        "............",
+        "............",
+        "..LLLLLLLL..",
+        "..XXXXXXXX..",
+        "XXEEXXXXEEXX",
+        "XXXXXXXXXXXX",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+    ],
+    "sleep-in": [
+        "............",
+        "..LLLLLLLL..",
+        "..XXXXXXXX..",
+        "..XXXXXXXX..",
+        "XXEEXXXXEEXX",
+        "XXXXXXXXXXXX",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+    ],
     # celebrating: crouch, then hop
     "squash": [
         "............",
@@ -208,6 +230,7 @@ ICON_COLOURS = {
     "w": (255, 255, 240),  # firework white core
     "R": (220, 45, 45),    # no-entry sign red
     "W": (250, 245, 240),  # no-entry sign white
+    "z": (190, 210, 250),  # sleepy z
 }
 ICONS = {
     "timer-full": [
@@ -286,6 +309,31 @@ ICONS = {
         ".RRWWWRR.",
         "..RRRRR..",
     ],
+    # zZz, drifting up and growing
+    "snore-a": [
+        "....zzzzz",
+        ".......zz",
+        "......zz.",
+        ".....zz..",
+        "....zzzzz",
+        ".........",
+        "zzzz.....",
+        "..zz.....",
+        ".zz......",
+        "zzzz.....",
+    ],
+    "snore-b": [
+        "....zzzzz",
+        ".......zz",
+        "......zz.",
+        ".....zz..",
+        "....zzzzz",
+        ".........",
+        "zzzz.....",
+        "..zz.....",
+        ".zz......",
+        "zzzz.....",
+    ],
     "burst-small": [
         "...Y...",
         "..YwY..",
@@ -310,6 +358,7 @@ STATES = {
     "waiting": [("wave", [("question", 1)]), ("idle", [("question", 3)])],
     "attention": [("alarm", [("exclaim", 2)]), ("alarm-shiver", [("exclaim", 3)])],
     "denied": [("deny-left", [("no-entry", 3)]), ("deny-right", [("no-entry", 3)])],
+    "sleeping": [("sleep-out", [("snore-a", 5)]), ("sleep-in", [("snore-b", 3)])],
     "celebrating": [("squash", [("burst-small", 9)]), ("jump", [("burst-big", 1)])],
 }
 

@@ -138,14 +138,17 @@ export function displayState(rec, now, staleMs) {
 }
 
 /**
- * The mascot's state for all sessions: the most important one.
+ * The mascot's state for all sessions: the most important one, or
+ * `sleeping` when no session is open (the last one has ended).
  *
  * @param {object[]} records parsed records
  * @param {number} now milliseconds since the epoch
  * @param {number} staleMs see displayState
- * @returns {string} one of DISPLAY_PRIORITY
+ * @returns {string} one of DISPLAY_PRIORITY, or `sleeping`
  */
 export function overallState(records, now, staleMs) {
+    if (!records.length)
+        return 'sleeping';
     let best = DISPLAY_PRIORITY.length - 1;
     for (const rec of records)
         best = Math.min(best, DISPLAY_PRIORITY.indexOf(displayState(rec, now, staleMs)));

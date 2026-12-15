@@ -24,6 +24,7 @@ const STATE_TEXT = {
     attention: 'Needs attention',
     denied: 'Permission denied',
     celebrating: 'Finished',
+    sleeping: 'Asleep',
 };
 
 const DETAIL_TEXT = {

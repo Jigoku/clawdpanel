@@ -18,6 +18,7 @@ export const FRAME_MS = {
     attention: [220, 220],    // shivers
     denied: [300, 300],       // shakes its head
     celebrating: [280, 380],  // hops
+    sleeping: [1400, 1400],   // breathes slowly, no session open
 };
 
 export const SPEEDS = {slow: 1.5, normal: 1, fast: 0.7};

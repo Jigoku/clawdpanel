@@ -71,7 +71,8 @@ test('thinking and working go stale; waiting does not', () => {
 });
 
 test('the mascot shows the most important session', () => {
-    eq(overallState([], 0, STALE), 'idle');
+    eq(overallState([], 0, STALE), 'sleeping');
+    eq(overallState([rec('idle', 0)], 0, STALE), 'idle');
     eq(overallState([rec('working', 0, 'a'), rec('waiting', 0, 'b'), rec('done', 0, 'c')], 1, STALE), 'waiting');
     eq(overallState([rec('done', 0, 'a'), rec('thinking', 0, 'b')], 1, STALE), 'thinking');
     eq(overallState([rec('done', 0, 'a'), rec('idle', 0, 'b')], 1, STALE), 'celebrating');

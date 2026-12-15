@@ -18,6 +18,7 @@ shows what your [Claude Code](https://code.claude.com) sessions are doing:
 
 | | State | When | The crab |
 |---|---|---|---|
+| <img src="docs/sleeping.gif" width="72" height="36" alt=""> | sleeping | no session open | lies low, breathing, zZz |
 | <img src="docs/idle.gif" width="72" height="36" alt=""> | idle | no session busy | stands, now and then takes a step |
 | <img src="docs/thinking.gif" width="72" height="36" alt=""> | thinking | after your prompt, between tools | glances about, egg timer running |
 | <img src="docs/working.gif" width="72" height="36" alt=""> | working | a tool is running | types at a laptop |
@@ -30,7 +31,7 @@ With several sessions, the crab shows the most urgent one (waiting first), a
 badge counts them, and clicking the crab lists each session with its folder
 and state.
 
-Without Claude Code, or before you set up the hooks, it is simply an idle crab.
+Without Claude Code, or before you set up the hooks, the crab simply sleeps.
 
 Requires GNOME Shell 50.
 

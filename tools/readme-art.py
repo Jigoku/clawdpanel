@@ -27,6 +27,7 @@ FRAME_MS = {
     "attention": [220, 220],
     "denied": [300, 300],
     "celebrating": [280, 380],
+    "sleeping": [1400, 1400],
 }
 
 # name -> (state, scale of the 72x36 @2x frames)
