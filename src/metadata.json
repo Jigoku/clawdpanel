@@ -5,5 +5,5 @@
   "shell-version": ["50"],
   "url": "https://github.com/Jigoku/clawdpanel",
   "settings-schema": "org.gnome.shell.extensions.clawdpanel",
-  "version-name": "0.1"
+  "version-name": "0.2"
 }
