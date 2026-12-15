@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Zlib
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Ricky Thomson
 """Make the animated mascot GIFs shown in README.md from the committed frames.
 
@@ -9,7 +9,8 @@
 GitHub ignores CSS in a README, so a small PNG drawn bigger would be
 smoothed; these are scaled up here, pixel for pixel, instead. The frame
 times match FRAME_MS in src/animator.js. Needs Pillow. The GIFs, like the
-frames they are made from, are under CC BY-SA 4.0 (see src/assets/LICENSE).
+frames they are made from, are covered by src/assets/LICENSE
+(the crab character is Anthropic's, not part of that dedication).
 """
 import os
 

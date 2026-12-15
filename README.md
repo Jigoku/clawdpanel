@@ -10,7 +10,7 @@
   <a href="https://code.claude.com"><img src="https://img.shields.io/badge/Claude_Code-hooks-D97757?logo=claude&logoColor=white" alt="Claude Code hooks"></a>
   <a href="https://gjs.guide"><img src="https://img.shields.io/badge/GJS-JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="GJS"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--2.0--or--later-blue" alt="Licence: GPL-2.0-or-later"></a>
-  <a href="src/assets/LICENSE"><img src="https://img.shields.io/badge/art-CC_BY--SA_4.0-EF9421?logo=creativecommons&logoColor=white" alt="Art: CC BY-SA 4.0"></a>
+  <a href="src/assets/LICENSE"><img src="https://img.shields.io/badge/art-CC0_1.0-lightgrey?logo=creativecommons&logoColor=white" alt="Art: CC0 1.0 (status icons)"></a>
 </p>
 
 A GNOME Shell extension that puts a small pixel-art crab in the top panel and
@@ -145,10 +145,15 @@ dbus-run-session gnome-shell --devkit --wayland
 
 ## Licence
 
-The code is GPL-2.0-or-later, see [LICENSE](LICENSE). `tools/genclaude.py`
-and `tools/readme-art.py` are under the Zlib licence.
+The code, including the scripts in `tools/`, is GPL-2.0-or-later, see
+[LICENSE](LICENSE).
 
-The mascot art they generate, `src/assets/mascot/*.png` and `docs/*.gif`, is
-© 2026 Ricky Thomson under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see
+The mascot art those scripts generate, `src/assets/mascot/*.png` and
+`docs/*.gif`, is a fan rendition of Clawd, Anthropic's Claude Code mascot.
+The character is Anthropic's and is not licensed here, in any pose. The
+status icons drawn around the crab are dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), see
 [src/assets/LICENSE](src/assets/LICENSE).
+
+clawdpanel is an unofficial community project, not affiliated with or
+endorsed by Anthropic. Claude, Claude Code and Clawd are Anthropic's.

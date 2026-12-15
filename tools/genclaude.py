@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Zlib
-# Copyright (C) 2026 Ricky Thomson and the Boxclip development team
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Ricky Thomson
 """Generate the clawdpanel mascot: a blocky pixel critter in coral, like an
 arcade space invader, with two dark eyes, stubby arms and four legs.
 
@@ -35,8 +35,9 @@ background. Run it from the repository root after changing a pose:
     python3 tools/genclaude.py
 
 Needs Pillow; the generated PNGs are committed, so the extension itself
-never needs Python. This script is under the Zlib licence; the art it
-draws is under CC BY-SA 4.0 (see src/assets/LICENSE).
+never needs Python. This script is GPL-2.0-or-later, like the rest of the
+code. For the art it draws, see src/assets/LICENSE: the crab character is
+Anthropic's, not part of that dedication.
 """
 import os
 import sys
