@@ -1,16 +1,20 @@
-# ClawdPanel
+<p align="center">
+  <img src="docs/hero.gif" width="216" height="108" alt="The ClawdPanel crab typing at its laptop">
+</p>
+
+<h1 align="center">ClawdPanel</h1>
 
 A GNOME Shell extension that puts a small pixel-art crab in the top panel and
 shows what your [Claude Code](https://code.claude.com) sessions are doing:
 
-| State | When | The crab |
-|---|---|---|
-| idle | no session busy | stands, now and then takes a step |
-| thinking | after your prompt, between tools | glances about, egg timer running |
-| working | a tool is running | types at a laptop |
-| waiting | Claude Code needs your permission or input | waves, question mark |
-| attention | an API error or sign-in problem | shakes, exclamation mark |
-| celebrating | a turn has just finished | hops, fireworks |
+| | State | When | The crab |
+|---|---|---|---|
+| <img src="docs/idle.gif" width="72" height="36" alt=""> | idle | no session busy | stands, now and then takes a step |
+| <img src="docs/thinking.gif" width="72" height="36" alt=""> | thinking | after your prompt, between tools | glances about, egg timer running |
+| <img src="docs/working.gif" width="72" height="36" alt=""> | working | a tool is running | types at a laptop |
+| <img src="docs/waiting.gif" width="72" height="36" alt=""> | waiting | Claude Code needs your permission or input | waves, question mark |
+| <img src="docs/attention.gif" width="72" height="36" alt=""> | attention | an API error or sign-in problem | shakes, exclamation mark |
+| <img src="docs/celebrating.gif" width="72" height="36" alt=""> | celebrating | a turn has just finished | hops, fireworks |
 
 With several sessions, the crab shows the most urgent one (waiting first), a
 badge counts them, and clicking the crab lists each session with its folder
@@ -70,7 +74,7 @@ and with the runtime folder at logout.
 ```sh
 make test       # unit tests and a run of the real hook, under plain gjs
 make pack       # build the zip in dist/
-make sprites    # regenerate src/assets/mascot/ after changing tools/genclaude.py
+make sprites    # regenerate src/assets/mascot/ and the README's docs/*.gif after changing tools/genclaude.py
 ```
 
 `src/` is the extension as installed. `sessionState.js`, `animator.js` and
@@ -80,6 +84,8 @@ hook shares `sessionState.js` with the extension.
 The mascot is drawn by `tools/genclaude.py` (needs Pillow): a crab pose plus a
 status icon per frame, two frames per state, at 36×18 and 72×36 (@2x). The
 generated PNGs are committed, so the extension needs no Python.
+`tools/readme-art.py` turns them into the animated GIFs in `docs/` shown
+here.
 
 To try changes without logging out, run a nested shell:
 
@@ -89,5 +95,5 @@ dbus-run-session gnome-shell --devkit --wayland
 
 ## Licence
 
-GPL-2.0-or-later, see [LICENSE](LICENSE). `tools/genclaude.py` is under the
-Zlib licence.
+GPL-2.0-or-later, see [LICENSE](LICENSE). `tools/genclaude.py` and
+`tools/readme-art.py` are under the Zlib licence.

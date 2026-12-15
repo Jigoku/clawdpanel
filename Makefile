@@ -13,6 +13,7 @@ test:
 
 sprites:
 	python3 tools/genclaude.py
+	python3 tools/readme-art.py
 
 pack:
 	mkdir -p dist
