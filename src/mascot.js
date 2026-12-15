@@ -45,7 +45,7 @@ class Mascot extends St.DrawingArea {
             try {
                 surface = Cairo.ImageSurface.createFromPNG(GLib.build_filenamev([this._dir, file]));
             } catch (e) {
-                console.warn(`ClawdPanel: cannot load ${file}: ${e.message}`);
+                console.warn(`clawdpanel: cannot load ${file}: ${e.message}`);
             }
             this._surfaces.set(file, surface);
         }

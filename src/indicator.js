@@ -67,7 +67,7 @@ class ClawdIndicator extends PanelMenu.Button {
      * @param {object} settings its Gio.Settings
      */
     _init(extension, settings) {
-        super._init(0.5, 'ClawdPanel', false);
+        super._init(0.5, 'clawdpanel', false);
         this._extension = extension;
         this._settings = settings;
         this._records = [];
@@ -141,7 +141,7 @@ class ClawdIndicator extends PanelMenu.Button {
         this._badge.text = String(count);
         this._badge.visible = count > 1 && this._settings.get_boolean('show-badge');
 
-        let name = `ClawdPanel: ${STATE_TEXT[state]}`;
+        let name = `clawdpanel: ${STATE_TEXT[state]}`;
         if (count)
             name += `, ${count} Claude Code session${count > 1 ? 's' : ''}`;
         this.accessible_name = name;

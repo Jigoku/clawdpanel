@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Ricky Thomson
 //
-// ClawdPanel's Claude Code hook. Claude Code runs it for each configured
+// clawdpanel's Claude Code hook. Claude Code runs it for each configured
 // hook event, as:
 //
 //     gjs -m /path/to/clawdpanel@jigoku.github.io/hooks/clawdpanel-hook.js

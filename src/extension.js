@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Ricky Thomson
 //
-// ClawdPanel: a pixel crab in the top panel that shows what your Claude
+// clawdpanel: a pixel crab in the top panel that shows what your Claude
 // Code sessions are doing.
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';

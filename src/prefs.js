@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Ricky Thomson
 //
-// ClawdPanel's preferences: animation options, and the Claude Code hook
+// clawdpanel's preferences: animation options, and the Claude Code hook
 // setup with a check that the mascot is listening.
 
 import Adw from 'gi://Adw';
@@ -88,8 +88,8 @@ export default class ClawdPanelPreferences extends ExtensionPreferences {
         const setup = new Adw.PreferencesGroup({
             title: 'Set up',
             description:
-                'Claude Code tells ClawdPanel what it is doing through hooks, which you add to ' +
-                'its settings yourself; ClawdPanel never changes them.\n\n' +
+                'Claude Code tells clawdpanel what it is doing through hooks, which you add to ' +
+                'its settings yourself; clawdpanel never changes them.\n\n' +
                 '1. Open ~/.claude/settings.json (create it if it does not exist).\n' +
                 '2. If it has no "hooks" key, add the "hooks" block below to it. If it already ' +
                 'has one, add each event’s entry below to the list under that event, next to ' +
@@ -155,7 +155,7 @@ export default class ClawdPanelPreferences extends ExtensionPreferences {
             description:
                 `To disconnect, delete the entries that run ${hookPath} from the "hooks" ` +
                 'block in ~/.claude/settings.json, leaving your other hooks alone. Uninstalling ' +
-                'ClawdPanel without doing so leaves Claude Code running a missing script, which ' +
+                'clawdpanel without doing so leaves Claude Code running a missing script, which ' +
                 'it reports as a hook error but otherwise ignores.',
         });
         page.add(remove);

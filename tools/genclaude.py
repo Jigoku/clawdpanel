@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Zlib
 # Copyright (C) 2026 Ricky Thomson and the Boxclip development team
-"""Generate the ClawdPanel mascot: a blocky pixel critter in coral, like an
+"""Generate the clawdpanel mascot: a blocky pixel critter in coral, like an
 arcade space invader, with two dark eyes, stubby arms and four legs.
 
     python3 tools/genclaude.py [out dir]

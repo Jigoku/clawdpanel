@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Ricky Thomson
 //
-// The Claude Code settings that connect it to ClawdPanel. Pure JavaScript,
+// The Claude Code settings that connect it to clawdpanel. Pure JavaScript,
 // shared by the preferences window and the tests.
 
-// The hook events ClawdPanel listens to. `Interrupt` (Esc) needs Claude
+// The hook events clawdpanel listens to. `Interrupt` (Esc) needs Claude
 // Code 2.1.335 or later; on older versions an interrupted session simply
 // goes idle after the stale timeout.
 export const HOOK_EVENTS = [

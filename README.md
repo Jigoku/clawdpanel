@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/hero.gif" width="216" height="108" alt="The ClawdPanel crab typing at its laptop">
+  <img src="docs/hero.gif" width="216" height="108" alt="The clawdpanel crab typing at its laptop">
 </p>
 
-<h1 align="center">ClawdPanel</h1>
+<h1 align="center">clawdpanel</h1>
 
 A GNOME Shell extension that puts a small pixel-art crab in the top panel and
 shows what your [Claude Code](https://code.claude.com) sessions are doing:
@@ -40,7 +40,7 @@ gnome-extensions enable clawdpanel@jigoku.github.io
 
 Claude Code reports its activity through
 [hooks](https://code.claude.com/docs/en/hooks): commands it runs at each step
-of a session. You add them to its settings yourself; ClawdPanel never edits
+of a session. You add them to its settings yourself; clawdpanel never edits
 them. This works the same in the terminal and in the VS Code extension, which
 reads the same settings.
 
@@ -49,12 +49,12 @@ reads the same settings.
 Copy the `"hooks"` block from
 **[docs/claude-hooks.json](docs/claude-hooks.json)** into
 `~/.claude/settings.json` (create the file if it does not exist). It runs
-ClawdPanel's hook from where `make install` puts it.
+clawdpanel's hook from where `make install` puts it.
 
 - **The file has other settings:** put `"hooks"` beside them, with a comma
   between them.
 - **It already has a `"hooks"` key:** don't add a second one. Under each
-  event, add ClawdPanel's entry to the list already there, or add the event
+  event, add clawdpanel's entry to the list already there, or add the event
   if it is missing.
 
 Installed somewhere else? The extension's preferences (click the crab, then
@@ -82,7 +82,7 @@ cat $XDG_RUNTIME_DIR/clawdpanel/sessions/*.json
 If nothing appears, run `/hooks` in Claude Code to see that the hooks were
 loaded, and check that `gjs --version` works in a terminal.
 
-To disconnect, delete ClawdPanel's entries from `~/.claude/settings.json`.
+To disconnect, delete clawdpanel's entries from `~/.claude/settings.json`.
 
 ## Privacy
 

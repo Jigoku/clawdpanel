@@ -66,7 +66,7 @@ export class SessionWatcher {
             this._monitor = dir.monitor_directory(Gio.FileMonitorFlags.WATCH_MOVES, null);
             this._monitor.connect('changed', () => this._queueScan());
         } catch (e) {
-            console.warn(`ClawdPanel: cannot watch ${this._path}: ${e.message}`);
+            console.warn(`clawdpanel: cannot watch ${this._path}: ${e.message}`);
         }
         this._pollId = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, RESCAN_SECONDS, () => {
             this._scan();
