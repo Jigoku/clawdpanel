@@ -39,24 +39,50 @@ gnome-extensions enable clawdpanel@jigoku.github.io
 ## Connect Claude Code
 
 Claude Code reports its activity through
-[hooks](https://code.claude.com/docs/en/hooks), which you add to its settings
-yourself; ClawdPanel never edits them.
+[hooks](https://code.claude.com/docs/en/hooks): commands it runs at each step
+of a session. You add them to its settings yourself; ClawdPanel never edits
+them. This works the same in the terminal and in the VS Code extension, which
+reads the same settings.
 
-1. Open the extension's preferences (click the crab, then **Settings and
-   Claude Code setup**) and go to **Claude Code**.
-2. Copy the hooks block. It runs the bundled hook with your installed path.
-3. Add it to `~/.claude/settings.json`. If you already have a `"hooks"` key,
-   add each event's entry to the list under that event instead of replacing
-   the block.
-4. Start a new Claude Code session. **Test** in the preferences sends a
-   made-up session through the hook, so you can check the crab reacts.
+### 1. Add the hooks
+
+Copy the `"hooks"` block from
+**[docs/claude-hooks.json](docs/claude-hooks.json)** into
+`~/.claude/settings.json` (create the file if it does not exist). It runs
+ClawdPanel's hook from where `make install` puts it.
+
+- **The file has other settings:** put `"hooks"` beside them, with a comma
+  between them.
+- **It already has a `"hooks"` key:** don't add a second one. Under each
+  event, add ClawdPanel's entry to the list already there, or add the event
+  if it is missing.
+
+Installed somewhere else? The extension's preferences (click the crab, then
+**Settings and Claude Code setup**, then **Claude Code**) show the same block
+with your installed paths, and a button to copy it.
+
+### 2. Optional: Esc
 
 Claude Code 2.1.335 and later also report pressing Esc, through an
-`Interrupt` event: add an entry for it like the others. Without it, an
-interrupted session shows as idle after the stale timeout (10 minutes by
+`Interrupt` event: add an `"Interrupt"` entry like the others. Without it,
+an interrupted session shows as idle after the stale timeout (10 minutes by
 default).
 
-To disconnect, delete those entries from `~/.claude/settings.json`.
+### 3. Check it works
+
+Start a **new** Claude Code session (running sessions keep the hooks they
+started with) and send a prompt: the crab should start thinking. Or press
+**Test** in the preferences, which sends a made-up session through the hook.
+While a session is running, its state is in a file here:
+
+```sh
+cat $XDG_RUNTIME_DIR/clawdpanel/sessions/*.json
+```
+
+If nothing appears, run `/hooks` in Claude Code to see that the hooks were
+loaded, and check that `gjs --version` works in a terminal.
+
+To disconnect, delete ClawdPanel's entries from `~/.claude/settings.json`.
 
 ## Privacy
 
