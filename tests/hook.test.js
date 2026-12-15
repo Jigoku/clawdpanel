@@ -66,6 +66,36 @@ test('bad input is harmless', () => {
     ok(!GLib.file_test(`${runtime}/evil.json`, GLib.FileTest.EXISTS), 'no path escape');
 });
 
+// Claude Code in VS Code gives the hook a socket, not a pipe, as stdin.
+test('hook reads stdin from a socket', () => {
+    const path = GLib.build_filenamev([runtime, 'stdin.sock']);
+    const addr = Gio.UnixSocketAddress.new(path);
+    const server = Gio.Socket.new(Gio.SocketFamily.UNIX, Gio.SocketType.STREAM, Gio.SocketProtocol.DEFAULT);
+    server.bind(addr, true);
+    server.listen();
+    const client = Gio.Socket.new(Gio.SocketFamily.UNIX, Gio.SocketType.STREAM, Gio.SocketProtocol.DEFAULT);
+    client.connect(addr, null);
+    const peer = server.accept(null);
+    peer.send(new TextEncoder().encode(JSON.stringify(
+        {hook_event_name: 'UserPromptSubmit', session_id: 'sock', cwd: '/s'})), null);
+    peer.shutdown(false, true);
+
+    const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.STDOUT_PIPE});
+    launcher.setenv('XDG_RUNTIME_DIR', runtime, true);
+    // the launcher closes the fd it takes, so give it a copy
+    const fds = new Gio.UnixFDList();
+    fds.append(client.get_fd());
+    launcher.take_stdin_fd(fds.steal_fds()[0]);
+    const proc = launcher.spawnv(['gjs', '-m', HOOK]);
+    proc.wait(null);
+    launcher.close();
+    for (const s of [peer, client, server])
+        s.close();
+    GLib.unlink(path);
+    eq(record('sock')?.rec.state, 'thinking');
+    runHook({hook_event_name: 'SessionEnd', session_id: 'sock', reason: 'other'});
+});
+
 test('SessionEnd removes the record', () => {
     runHook({hook_event_name: 'SessionEnd', session_id: 'two', reason: 'other'});
     eq(record('two'), null);

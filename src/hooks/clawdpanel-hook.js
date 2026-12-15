@@ -18,6 +18,7 @@
 
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
+import GioUnix from 'gi://GioUnix';
 
 import {
     RECORD_VERSION, SESSION_ID_RE, SESSIONS_SUBDIR, parseRecord, updateForHook,
@@ -27,6 +28,35 @@ function readFile(path) {
     try {
         const [, bytes] = Gio.File.new_for_path(path).load_contents(null);
         return new TextDecoder().decode(bytes);
+    } catch {
+        return null;
+    }
+}
+
+// Read all of stdin from fd 0. Not by opening /dev/stdin: Claude Code in VS
+// Code passes a socket, and a socket cannot be opened through /proc (ENXIO).
+function readStdin() {
+    try {
+        const stream = new GioUnix.InputStream({fd: 0, closeFd: false});
+        const chunks = [];
+        let length = 0;
+        for (;;) {
+            const bytes = stream.read_bytes(65536, null);
+            if (bytes.get_size() === 0)
+                break;
+            const chunk = bytes.toArray();
+            chunks.push(chunk);
+            length += chunk.length;
+            if (length > 16 * 1024 * 1024)
+                return null;
+        }
+        const all = new Uint8Array(length);
+        let at = 0;
+        for (const chunk of chunks) {
+            all.set(chunk, at);
+            at += chunk.length;
+        }
+        return new TextDecoder().decode(all);
     } catch {
         return null;
     }
@@ -55,7 +85,7 @@ function claudeProcess() {
 }
 
 function main() {
-    const input = readFile('/dev/stdin');
+    const input = readStdin();
     if (!input)
         return;
     let payload;
