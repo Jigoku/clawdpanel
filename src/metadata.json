@@ -3,6 +3,7 @@
   "name": "clawdpanel",
   "description": "A little pixel crab in the top panel that shows what your Claude Code sessions are doing: thinking, working, waiting for your permission, or finished.\n\nClaude Code reports its activity through hooks you add to its settings; the preferences show the exact block to add. Everything stays on your machine: no network, no daemon, and no prompts or file contents are stored.",
   "shell-version": ["50"],
+  "url": "https://github.com/Jigoku/clawdpanel",
   "settings-schema": "org.gnome.shell.extensions.clawdpanel",
   "version-name": "0.1"
 }

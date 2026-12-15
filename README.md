@@ -26,15 +26,25 @@ Requires GNOME Shell 50.
 
 ## Install
 
+Download the latest release and install it:
+
 ```sh
-make install          # builds dist/clawdpanel@jigoku.github.io.shell-extension.zip and installs it
+wget https://github.com/Jigoku/clawdpanel/releases/latest/download/clawdpanel.shell-extension.zip
+gnome-extensions install --force clawdpanel.shell-extension.zip
 ```
 
-Log out and back in (on Wayland GNOME Shell cannot reload extensions), then:
+Log out and back in (on Wayland GNOME Shell cannot reload extensions), then
+enable it, in the Extensions app or with:
 
 ```sh
 gnome-extensions enable clawdpanel@jigoku.github.io
 ```
+
+Then [connect Claude Code](#connect-claude-code), below. To update, run the
+same two commands again and log out and back in.
+
+From a clone of this repository, `make install` builds and installs the
+current source instead.
 
 ## Connect Claude Code
 
