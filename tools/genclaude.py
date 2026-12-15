@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Zlib
+# Copyright (C) 2026 Ricky Thomson and the Boxclip development team
+"""Generate the ClawdPanel mascot: a blocky pixel critter in coral, like an
+arcade space invader, with two dark eyes, stubby arms and four legs.
+
+    python3 tools/genclaude.py [out dir]
+        (default: src/assets/mascot)
+
+Each animation state is a short loop of frames: a crab pose plus, beside
+it, a small status icon drawn at twice the crab's resolution:
+
+    idle         standing / mid step            (no icon)
+    thinking     glancing side to side          egg timer, sand running
+    working      arms pounding, eyes down       laptop, code scrolling
+    waiting      waving                         question mark, bobbing
+    attention    wide eyes, legs shaking        exclamation mark
+    celebrating  crouch and hop                 fireworks bursting
+
+Every frame is written twice, so the panel never scales the art by a
+fraction (which would blur it):
+
+    <state>-<n>.png      2 px cells, 36x18  (panel scale 1)
+    <state>-<n>@2x.png   4 px cells, 72x36  (panel scale 2)
+
+The crab is drawn on a grid of 12x8 cells, the icons on half-cells, all
+crisp (no smoothing), with a 1 px dark outline so it reads on any
+background. Run it from the repository root after changing a pose:
+
+    python3 tools/genclaude.py Needs Pillow; the generated PNGs
+are committed, so the extension itself never needs Python.
+"""
+import os
+import sys
+
+from PIL import Image, ImageFilter
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "src", "assets", "mascot")
+SCALES = {"": 2, "@2x": 4}  # file suffix -> cell size in px
+COLS, ROWS = 12, 8
+ICON_COLS = 5  # extra cells on the right for the status icon
+
+# X body, L its lit top, S its shaded underside, E eye
+CORAL = (217, 119, 87)
+LIGHT = (238, 152, 120)
+SHADE = (178, 88, 60)
+EYE = (30, 20, 18)
+LINE = (70, 30, 20)
+
+POSES = {
+    "idle": [
+        "..LLLLLLLL..",
+        "..XEXXXXEX..",
+        "XXXEXXXXEXXX",
+        "XXXXXXXXXXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    "step": [
+        "..LLLLLLLL..",
+        "..XEXXXXEX..",
+        "XXXEXXXXEXXX",
+        "XXXXXXXXXXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "....X....X..",
+    ],
+    # thinking: eyes glance left, then right
+    "think-left": [
+        "..LLLLLLLL..",
+        "..EXXXXEXX..",
+        "XXEXXXXEXXXX",
+        "XXXXXXXXXXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    "think-right": [
+        "..LLLLLLLL..",
+        "..XXEXXXXE..",
+        "XXXXEXXXXEXX",
+        "XXXXXXXXXXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    # working: eyes down on the job, arms pounding in turn
+    "work-left": [
+        "L.LLLLLLLL..",
+        "XXXXXXXXXX..",
+        "..XEXXXXEX..",
+        "..XEXXXXEXXX",
+        "..XXXXXXXXXX",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    "work-right": [
+        "..LLLLLLLL.L",
+        "..XXXXXXXXXX",
+        "..XEXXXXEX..",
+        "XXXEXXXXEX..",
+        "XXXXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    # waiting for the user: both arms up, waving (alternates with idle)
+    "wave": [
+        "L.LLLLLLLL.L",
+        "XXXEXXXXEXXX",
+        "..XEXXXXEX..",
+        "..XXXXXXXX..",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    # attention: eyes wide open, legs shivering
+    "alarm": [
+        "..LLLLLLLL..",
+        "..XEXXXXEX..",
+        "XXXEXXXXEXXX",
+        "XXXEXXXXEXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        "..X.X..X.X..",
+    ],
+    "alarm-shiver": [
+        "..LLLLLLLL..",
+        "..XEXXXXEX..",
+        "XXXEXXXXEXXX",
+        "XXXEXXXXEXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+        ".X..X..X..X.",
+    ],
+    # celebrating: crouch, then hop
+    "squash": [
+        "............",
+        "..LLLLLLLL..",
+        ".XXEXXXXEXX.",
+        "XXXEXXXXEXXX",
+        "XXXXXXXXXXXX",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        "..X.X..X.X..",
+    ],
+    "jump": [
+        "L.LLLLLLLL.L",
+        "XXXEXXXXEXXX",
+        "..XEXXXXEX..",
+        "..XXXXXXXX..",
+        "..XXXXXXXX..",
+        "..SSSSSSSS..",
+        ".X..X..X..X.",
+        ".X..X..X..X.",
+    ],
+}
+COLOURS = {"X": CORAL, "L": LIGHT, "S": SHADE, "E": EYE}
+
+# Status icons, in half-cell units (7 wide at most, 16 tall at most).
+ICON_COLOURS = {
+    "F": (60, 120, 215),   # egg timer frame (blue)
+    "G": (200, 225, 235),  # glass
+    "Y": (245, 200, 80),   # sand / spark yellow
+    "H": (185, 190, 200),  # laptop keyboard
+    "K": (70, 75, 88),     # laptop bezel
+    "B": (35, 55, 95),     # laptop screen
+    "c": (130, 220, 150),  # code on the screen
+    "Q": (245, 240, 225),  # question mark
+    "A": (255, 196, 40),   # exclamation mark
+    "P": (240, 110, 180),  # firework pink
+    "C": (110, 210, 240),  # firework cyan
+    "w": (255, 255, 240),  # firework white core
+}
+ICONS = {
+    "timer-full": [
+        "FFFFFFF",
+        ".FYYYF.",
+        ".FYYYF.",
+        "..FYF..",
+        "..FYF..",
+        "..FGF..",
+        ".FGGGF.",
+        ".FGYGF.",
+        "FFFFFFF",
+    ],
+    "timer-empty": [
+        "FFFFFFF",
+        ".FGGGF.",
+        ".FGGGF.",
+        "..FGF..",
+        "..FYF..",
+        "..FYF..",
+        ".FGYGF.",
+        ".FYYYF.",
+        "FFFFFFF",
+    ],
+    # a laptop, the code on its screen scrolling up a line
+    "laptop-a": [
+        "KKKKKKKKK",
+        "KBccccBBK",
+        "KBBBBBBBK",
+        "KBBcccBBK",
+        "KBBBBBBBK",
+        "KBcccccBK",
+        "KKKKKKKKK",
+        "HHHHHHHHH",
+    ],
+    "laptop-b": [
+        "KKKKKKKKK",
+        "KBBcccBBK",
+        "KBBBBBBBK",
+        "KBcccccBK",
+        "KBBBBBBBK",
+        "KBccBBBBK",
+        "KKKKKKKKK",
+        "HHHHHHHHH",
+    ],
+    "question": [
+        ".QQQQ.",
+        "QQ..QQ",
+        "....QQ",
+        "...QQ.",
+        "..QQ..",
+        "..QQ..",
+        "......",
+        "..QQ..",
+        "..QQ..",
+    ],
+    "exclaim": [
+        "AA",
+        "AA",
+        "AA",
+        "AA",
+        "AA",
+        "..",
+        "AA",
+        "AA",
+    ],
+    "burst-small": [
+        "...Y...",
+        "..YwY..",
+        "...Y...",
+    ],
+    "burst-big": [
+        "P..C..P",
+        ".P.C.P.",
+        "..YYY..",
+        "CCYwYCC",
+        "..YYY..",
+        ".P.C.P.",
+        "P..C..P",
+    ],
+}
+
+# state -> frames; a frame is (crab pose, [(icon, units down), ...])
+STATES = {
+    "idle": [("idle", []), ("step", [])],
+    "thinking": [("think-left", [("timer-full", 2)]), ("think-right", [("timer-empty", 2)])],
+    "working": [("work-left", [("laptop-a", 8)]), ("work-right", [("laptop-b", 8)])],
+    "waiting": [("wave", [("question", 1)]), ("idle", [("question", 3)])],
+    "attention": [("alarm", [("exclaim", 2)]), ("alarm-shiver", [("exclaim", 3)])],
+    "celebrating": [("squash", [("burst-small", 9)]), ("jump", [("burst-big", 1)])],
+}
+
+
+def frame(pose, icons, cell):
+    rows = POSES[pose]
+    assert len(rows) == ROWS and all(len(r) == COLS for r in rows), pose
+    unit = cell // 2
+    m = cell // 2  # a margin for the outline, so @2x is exactly twice the size
+    w, h = (COLS + ICON_COLS) * cell + 2 * m, ROWS * cell + 2 * m
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    mask = Image.new("L", (w, h), 0)
+
+    def put(x, y, size, colour):
+        box = (m + x, m + y, m + x + size, m + y + size)
+        img.paste(colour + (255,), box)
+        mask.paste(255, box)
+
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch in COLOURS:
+                put(c * cell, r * cell, cell, COLOURS[ch])
+    area = ICON_COLS * 2 - 1  # icon width in units, after a unit's gap
+    for icon, dy in icons:
+        grid = ICONS[icon]
+        x0 = COLS * cell + unit + (area - len(grid[0])) // 2 * unit
+        for r, row in enumerate(grid):
+            for c, ch in enumerate(row):
+                if ch in ICON_COLOURS:
+                    put(x0 + c * unit, (dy + r) * unit, unit, ICON_COLOURS[ch])
+    # the outline: the shape grown a pixel, under it
+    line = Image.new("RGBA", (w, h), LINE + (255,))
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    out.paste(line, (0, 0), mask.filter(ImageFilter.MaxFilter(3)))
+    out.alpha_composite(img)
+    return out
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for state, frames in STATES.items():
+        for n, (pose, icons) in enumerate(frames):
+            for suffix, cell in SCALES.items():
+                name = "%s-%d%s.png" % (state, n, suffix)
+                frame(pose, icons, cell).save(os.path.join(OUT, name))
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()
