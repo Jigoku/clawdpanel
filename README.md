@@ -1,0 +1,93 @@
+# ClawdPanel
+
+A GNOME Shell extension that puts a small pixel-art crab in the top panel and
+shows what your [Claude Code](https://code.claude.com) sessions are doing:
+
+| State | When | The crab |
+|---|---|---|
+| idle | no session busy | stands, now and then takes a step |
+| thinking | after your prompt, between tools | glances about, egg timer running |
+| working | a tool is running | types at a laptop |
+| waiting | Claude Code needs your permission or input | waves, question mark |
+| attention | an API error or sign-in problem | shakes, exclamation mark |
+| celebrating | a turn has just finished | hops, fireworks |
+
+With several sessions, the crab shows the most urgent one (waiting first), a
+badge counts them, and clicking the crab lists each session with its folder
+and state.
+
+Without Claude Code, or before you set up the hooks, it is simply an idle crab.
+
+Requires GNOME Shell 50.
+
+## Install
+
+```sh
+make install          # builds dist/clawdpanel@jigoku.github.io.shell-extension.zip and installs it
+```
+
+Log out and back in (on Wayland GNOME Shell cannot reload extensions), then:
+
+```sh
+gnome-extensions enable clawdpanel@jigoku.github.io
+```
+
+## Connect Claude Code
+
+Claude Code reports its activity through
+[hooks](https://code.claude.com/docs/en/hooks), which you add to its settings
+yourself; ClawdPanel never edits them.
+
+1. Open the extension's preferences (click the crab, then **Settings and
+   Claude Code setup**) and go to **Claude Code**.
+2. Copy the hooks block. It runs the bundled hook with your installed path.
+3. Add it to `~/.claude/settings.json`. If you already have a `"hooks"` key,
+   add each event's entry to the list under that event instead of replacing
+   the block.
+4. Start a new Claude Code session. **Test** in the preferences sends a
+   made-up session through the hook, so you can check the crab reacts.
+
+Claude Code 2.1.335 and later also report pressing Esc, through an
+`Interrupt` event: add an entry for it like the others. Without it, an
+interrupted session shows as idle after the stale timeout (10 minutes by
+default).
+
+To disconnect, delete those entries from `~/.claude/settings.json`.
+
+## Privacy
+
+Everything stays on your machine: no network, no daemon. The hook
+(`hooks/clawdpanel-hook.js`, run by `gjs` for a few milliseconds per event)
+writes one small file per session to
+`$XDG_RUNTIME_DIR/clawdpanel/sessions/`, readable only by you, holding the
+session's state, its working folder, the current tool's name or error type,
+and the Claude Code process id (to notice a session that died). Prompts,
+tool input and output are never stored. The files go when the session ends,
+and with the runtime folder at logout.
+
+## Development
+
+```sh
+make test       # unit tests and a run of the real hook, under plain gjs
+make pack       # build the zip in dist/
+make sprites    # regenerate src/assets/mascot/ after changing tools/genclaude.py
+```
+
+`src/` is the extension as installed. `sessionState.js`, `animator.js` and
+`hookConfig.js` have no GNOME Shell imports, so the tests can use them; the
+hook shares `sessionState.js` with the extension.
+
+The mascot is drawn by `tools/genclaude.py` (needs Pillow): a crab pose plus a
+status icon per frame, two frames per state, at 36×18 and 72×36 (@2x). The
+generated PNGs are committed, so the extension needs no Python.
+
+To try changes without logging out, run a nested shell:
+
+```sh
+dbus-run-session gnome-shell --devkit --wayland
+```
+
+## Licence
+
+GPL-2.0-or-later, see [LICENSE](LICENSE). `tools/genclaude.py` is under the
+Zlib licence.

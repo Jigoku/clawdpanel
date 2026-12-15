@@ -1,0 +1,24 @@
+# Planning notes (kept local)
+PLAN.md
+
+# Build / packaging output
+*.shell-extension.zip
+*.zip
+build/
+dist/
+gschemas.compiled
+
+# Python (tools/)
+__pycache__/
+*.pyc
+.venv/
+
+# Node (eslint etc.)
+node_modules/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

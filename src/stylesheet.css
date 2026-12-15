@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+.clawdpanel-badge {
+  font-size: 8pt;
+  font-weight: bold;
+  min-width: 12px;
+  padding: 0 3px;
+  margin-left: 2px;
+  border-radius: 99px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.clawdpanel-summary {
+  font-weight: bold;
+}
+
+.clawdpanel-session-name {
+  font-weight: bold;
+}
+
+.clawdpanel-session-state {
+  font-size: 0.9em;
+}
+
+/* waiting and attention also say so in words; this only adds emphasis */
+.clawdpanel-session-alert {
+  font-weight: bold;
+  color: #f8c94a;
+}

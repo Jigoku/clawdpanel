@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.clawdpanel" path="/org/gnome/shell/extensions/clawdpanel/">
+    <key name="integration-enabled" type="b">
+      <default>true</default>
+      <summary>Follow Claude Code sessions</summary>
+      <description>Watch the session records written by the Claude Code hook. Off, the mascot just idles.</description>
+    </key>
+    <key name="animation-enabled" type="b">
+      <default>true</default>
+      <summary>Animate the mascot</summary>
+    </key>
+    <key name="animation-speed" type="s">
+      <choices>
+        <choice value="slow"/>
+        <choice value="normal"/>
+        <choice value="fast"/>
+      </choices>
+      <default>'normal'</default>
+      <summary>Animation speed</summary>
+    </key>
+    <key name="show-badge" type="b">
+      <default>true</default>
+      <summary>Show the session count badge when there is more than one session</summary>
+    </key>
+    <key name="stale-minutes" type="u">
+      <range min="1" max="240"/>
+      <default>10</default>
+      <summary>Minutes without news before a thinking or working session is shown as idle</summary>
+    </key>
+  </schema>
+</schemalist>
